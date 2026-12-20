@@ -1,0 +1,63 @@
+<!doctype html><html lang="id"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.logo-ink{filter:none}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo-ink{filter:invert(1)}}:root[data-theme="dark"] .logo-ink{filter:invert(1)}
+</style>
+<title>Khiara Altheria</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="claude:search" content="Planner kuliah untuk HP dengan menu tab di bawah: Home berisi jadwal kuliah dan tugas yang belum selesai, Tugas untuk analisis PDF tugas dan resume, Catatan berupa kartu kecil dengan pop up dan unggah notulensi, Khiara asisten AI untuk chat belajar dan mengelola data, serta Dashboard ringkasan semester, SKS, mata kuliah dan tugas. Jadwal bisa diisi dari foto. Menu Jadwal berisi jadwal kuliah per hari beserta jam dan daftar tenggat tugas, pencarian, strike api harian, timer Pomodoro, nilai dan IPK, sub-tugas, serta kuis dan ringkasan AI. Status tugas berwarna: hijau selesai, merah lewat tenggat, putih belum selesai. Mirip planner kuliah dan aplikasi catatan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Sora:wght@400;500;700&display=swap">
+
+
+
+<script>try{var __sk=localStorage.getItem("rgl.skin");document.documentElement.setAttribute("data-skin",__sk||"modern")}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#EEF2F6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Khiara"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css?v=1.0.4"><script src="app.js?v=1.0.4" defer></script>
+</head><body class="locked">
+
+<header class="sticky z-20 bg-bg border-b border-line" style="top: env(safe-area-inset-top, 0px)">
+  <div class="wrap flex items-center justify-between gap-3 py-3">
+    <a href="#home" class="font-display text-xl font-bold tracking-tight whitespace-nowrap"><img class="logo-ink" src="logo.png" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:.5rem">Khiara Altheria <span class="font-mono text-xs font-normal text-muted max-[420px]:hidden">v1.0</span></a>
+    <div class="flex items-center gap-2"><div id="hdr-act"></div></div>
+  </div>
+</header>
+<div id="warn" class="wrap pt-3" hidden></div>
+<main id="view" class="wrap" style="padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))"></main>
+<nav id="nav" class="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface" style="padding-bottom:env(safe-area-inset-bottom,0px)" aria-label="Menu utama"></nav>
+
+
+
+<div id="login" class="fixed inset-0 z-50 overflow-y-auto bg-bg" hidden>
+  <div class="lg-bg" aria-hidden="true"><i class="lg-b1"></i><i class="lg-b2"></i><i class="lg-b3"></i><span class="lg-glow"></span></div>
+  <div class="lg-grid">
+
+    <header class="lg-hero">
+      <p class="lg-brand lg-r font-display text-xl font-bold tracking-tight"><img class="logo-ink lg-logo" src="logo.png" alt="" width="40" height="40" style="display:inline-block;vertical-align:middle;margin-right:.5rem">Khiara Altheria <span class="font-mono text-xs font-normal text-muted">v1.0</span></p>
+      <p class="lg-chip lg-r" style="--d:1"><span class="lg-live" aria-hidden="true"></span><b id="lg-hi">Selamat datang</b><span aria-hidden="true">·</span><span id="lg-clock" class="num">--.--</span><span class="hidden sm:inline" aria-hidden="true">·</span><span id="lg-date" class="hidden sm:inline"></span></p>
+      <h2 class="lg-r mt-5 font-display text-3xl font-bold leading-tight tracking-tight md:text-5xl" style="--d:2">Semua urusan kuliah, <span class="hl lg-hl">tertata</span>.</h2>
+      <p class="lg-r mt-3 text-muted md:text-lg" style="--d:3"><span class="sr-only">Ada Khiara untuk jadwal kuliah, tugas, catatan, dan belajar UTS dan UAS.</span><span aria-hidden="true">Ada Khiara untuk <span id="lg-type" class="lg-type"></span><span class="lg-caret"></span></span></p>
+    </header>
+
+    <section class="lg-card lg-r" style="--d:2">
+      <form id="login-form" class="w-full" autocomplete="on">
+        <h1 class="font-display text-2xl font-bold tracking-tight">Masuk</h1>
+        <p class="mt-1 text-sm text-muted">Gunakan username dan password untuk membuka planner.</p>
+        <label for="login-u" class="mt-6 mb-1 block text-sm font-medium">Username</label>
+        <div class="lg-field relative"><span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"><svg class="lg-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span><input id="login-u" name="u" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required class="lg-input w-full rounded-md border border-line bg-surface py-2 pl-10 pr-3 text-ink"></div>
+        <label for="login-p" class="mt-4 mb-1 block text-sm font-medium">Password</label>
+        <div class="lg-field relative"><span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"><svg class="lg-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="login-p" name="p" type="password" autocomplete="current-password" required class="lg-input w-full rounded-md border border-line bg-surface py-2 pl-10 pr-24 text-ink"><button type="button" id="login-eye" aria-pressed="false" class="absolute right-1 top-1/2 -translate-y-1/2 rounded-md px-3 py-2 text-sm font-medium text-brand hover:bg-soft" style="min-height:36px">Lihat</button></div>
+        <p id="lg-caps" class="lg-caps" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l7 8h-4v5H9v-5H5z"/><path d="M9 20h6"/></svg>Caps Lock sedang aktif</p>
+        <div id="login-kwrap"><label for="login-k" class="mt-4 mb-1 block text-sm font-medium">API key Gemini <span class="font-normal text-muted">(isi sekali, tersimpan di perangkat ini)</span></label><input id="login-k" name="k" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" class="w-full rounded-md border border-line bg-surface px-3 py-2 text-ink"></div><p id="login-err" class="mt-3 min-h-[1.25rem] text-sm text-bad" role="alert"></p>
+        <button type="submit" id="lg-btn" class="lg-btn"><span class="lg-sp" aria-hidden="true"></span><svg class="lg-okic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span id="lg-bl">Masuk</span><svg class="lg-arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="mt-6 text-center text-xs text-muted">Khusus pemilik Khiara Altheria · Versi 1.0.0</p>
+      </form>
+    </section>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+</body></html>
